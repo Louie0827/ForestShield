@@ -14,6 +14,9 @@ const nextSteps = {
 import { taskStatus } from "~/services/assignment";
 import { categories, label, roleLabel } from "~/services/catalog";
 const store = useForestStore();
+const workspaceLoading = computed(
+  () => !!store.user && !store.initializing && store.activities.length > 0,
+);
 const page = ref("reports"),
   selected = ref(null),
   error = ref(""),
@@ -615,7 +618,11 @@ async function addUpdate() {
         </div>
       </div>
     </aside>
-    <main class="workspace">
+        <main
+      class="workspace"
+      :class="{ 'workspace-loading': workspaceLoading }"
+      :aria-busy="workspaceLoading"
+    >
       <div class="top">
         <span
           >ForestShield /
@@ -625,6 +632,7 @@ async function addUpdate() {
           }}</span
         >
       </div>
+      <WorkspaceSkeleton v-if="workspaceLoading" />
       <p v-if="store.problem" role="alert">{{ store.problem }}</p>
       <section v-if="page === 'dashboard'">
         <p class="eyebrow">ACTIVITY SUMMARY</p>

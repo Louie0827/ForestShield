@@ -1,11 +1,26 @@
 <script setup>
 const store = useForestStore();
 const route = useRoute();
-const message = computed(
-  () =>
-    store.activities.at(-1)?.label ||
-    (store.initializing && route.path === "/" ? "Opening ForestShield…" : ""),
-);
+const router = useRouter();
+const routePending = ref(false);
+router.beforeEach((to, from) => {
+  routePending.value = to.fullPath !== from.fullPath;
+});
+router.afterEach(() => {
+  routePending.value = false;
+});
+router.onError(() => {
+  routePending.value = false;
+});
+const message = computed(() => {
+  const activity = store.activities.at(-1);
+  if (routePending.value) return "Opening ForestShield…";
+  if (store.initializing && route.path === "/")
+    return activity?.label || "Opening ForestShield…";
+  if (!store.user || activity?.label?.startsWith("Signing out"))
+    return activity?.label || "";
+  return "";
+});
 </script>
 
 <template>
