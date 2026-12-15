@@ -709,7 +709,7 @@ textarea[aria-invalid="true"] {
   padding: clamp(32px, 6vw, 105px);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: center;
 }
 .hero h1 {
   font-size: clamp(44px, 6vw, 98px);
