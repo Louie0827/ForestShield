@@ -1696,3 +1696,32 @@ nav button.active {
     animation: none;
   }
 }
+
+/* Fit the public sign-in layout to the browser's available height. */
+.landing { min-height: 100dvh; display: flex; flex-direction: column; }
+.landing .publichead { padding-block: .55rem; }
+.landing footer { padding-block: .5rem; }
+.landing .hero { flex: 1; min-height: auto; width: 100%; }
+.landing .hero .login { margin-block: 1rem; }
+.landing .login > p { margin-block: .35rem; }
+@media (min-width: 901px) {
+  .landing .hero > section:first-child { padding-block: clamp(1rem, 4vh, 3rem); }
+  .landing .login { gap: .5rem; }
+}
+
+
+@media (max-width: 760px) {
+  .landing .hero > section:first-child { min-height: 0; padding: .75rem 6vw; }
+  .landing .hero section:first-child .eyebrow { display: none; }
+  .landing .hero h1 { font-size: 1.65rem; margin: 0; }
+  .landing .hero h1 br { display: none; }
+  .landing .hero .login { margin-block: .65rem; }
+  .landing .hero .intro { margin: .25rem 0; font-size: .9rem; }
+  .landing .hero .callout { margin: .35rem 0 0; font-size: .8rem; }
+}
+@media (max-height: 700px) {
+  .landing .login label, .landing .login .entry-password { margin-block: 0; }
+  .landing .login > .eyebrow { display: none; }
+  .landing .hero .login { margin-block: .5rem; }
+}
+
