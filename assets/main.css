@@ -2712,3 +2712,55 @@ button, .button, label, strong, b, th {
     min-width: 31px !important;
   }
 }
+
+
+/* MOBILE NAV ACCESSIBILITY — reserve a clear header lane for the menu control.
+   The floating account dock occupies the upper-right corner, so the brand and
+   hamburger must share the remaining left-side space instead of overlapping. */
+@media (max-width: 900px) {
+  .shell > .sidebar {
+    position: relative !important;
+    z-index: 1400 !important;
+  }
+  .sidebar-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex-wrap: nowrap !important;
+    gap: 12px !important;
+    min-height: 54px;
+    padding: 4px 172px 10px 0 !important;
+    box-sizing: border-box !important;
+  }
+  .sidebar-header > :first-child {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+  }
+  .sidebar-header .menu-toggle {
+    position: relative !important;
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 38px !important;
+    margin: 0 !important;
+    padding: 8px 12px !important;
+    border: 1px solid rgba(210,235,215,.3) !important;
+    border-radius: 999px !important;
+    color: #f2f7ef !important;
+    background: #254f42 !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,.12) !important;
+    z-index: 1600 !important;
+  }
+}
+@media (max-width: 420px) {
+  .sidebar-header {
+    gap: 8px !important;
+    padding-right: 148px !important;
+  }
+  .sidebar-header .menu-toggle {
+    min-height: 35px !important;
+    padding-inline: 9px !important;
+    font-size: 12px !important;
+  }
+}
