@@ -151,7 +151,7 @@ async function resendConfirmation() {
     <main class="hero">
       <section>
         <p class="eyebrow">COMMUNITY FIELD REPORTS</p>
-        <h1>Report a forest<br />concern.</h1>
+        <h1>Report a forest<br />concerl.</h1>
         <p class="intro">
           Pin the location, attach photos and follow your report from submission
           through field investigation.
