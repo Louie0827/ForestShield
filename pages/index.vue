@@ -585,6 +585,22 @@ async function addUpdate() {
           {{ n[1] }}
         </button>
       </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-art" aria-hidden="true">
+          <svg viewBox="0 0 180 82" fill="none">
+            <path d="M18 72V48M18 55C7 53 4 45 5 37c9 1 15 6 13 18ZM18 48c0-13 7-21 18-24 2 12-5 22-18 24Z" />
+            <path d="M52 72V31M52 48C37 46 33 36 35 25c12 2 20 10 17 23ZM52 35c1-16 11-25 24-27 1 15-8 25-24 27Z"/>
+            <path d="M88 72V42M88 53C77 51 73 44 74 35c9 1 15 7 14 18ZM88 43c1-12 8-19 18-20 1 11-6 18-18 20Z"/>
+            <path d="M0 72h180"/>
+            <path d="M120 72V29M120 46c-14-2-19-11-17-22 12 2 19 10 17 22Zm0-14c1-15 10-23 22-24 1 14-7 23-22 24Z"/>
+            <path d="M151 72V45M151 56c-9-1-13-7-12-15 8 1 13 6 12 15Zm0-10c1-10 7-16 16-17 1 10-5 16-16 17Z"/>
+          </svg>
+        </div>
+        <span class="sidebar-footer-kicker">ROOTED IN COMMUNITY</span>
+        <p>Small actions today.<br />Healthier forests tomorrow.</p>
+        <span class="sidebar-footer-rule"></span>
+        <small>ForestShield <span>·</span> Butuan</small>
+      </div>
     </aside>
         <main
       class="workspace"
