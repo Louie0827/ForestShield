@@ -2063,3 +2063,48 @@ footer{border-color:var(--fs-line)}
     overflow-y: auto;
   }
 }
+
+
+/* FIX SIDEBAR HEIGHT: keep the full navigation rail pinned to the viewport.
+   The content column remains independently page-scrollable. */
+@media (min-width: 901px) {
+  .shell {
+    display: block;
+    min-height: 100dvh;
+    width: 100%;
+  }
+  .shell > .sidebar {
+    position: fixed !important;
+    inset: 0 auto 0 0 !important;
+    width: clamp(12rem,16vw,15rem) !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    box-sizing: border-box;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    align-self: stretch;
+    z-index: 100;
+    border-radius: 0 20px 20px 0;
+  }
+  .shell > .workspace {
+    margin-left: clamp(12rem,16vw,15rem);
+    width: calc(100% - clamp(12rem,16vw,15rem));
+    min-height: 100dvh;
+    box-sizing: border-box;
+  }
+}
+@media (max-width: 900px) {
+  .shell > .sidebar {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: 75dvh !important;
+  }
+  .shell > .workspace {
+    margin-left: 0;
+    width: 100%;
+  }
+}
