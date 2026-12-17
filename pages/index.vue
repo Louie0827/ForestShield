@@ -622,7 +622,7 @@ async function addUpdate() {
           <span class="mobile-account-link-icon">↻</span>
           {{ store.loading ? "Refreshing…" : "Refresh data" }}
         </button>
-        <button type="button" class="mobile-account-link mobile-account-logout" @click="openSignOut; menuOpen = false">
+        <button type="button" class="mobile-account-link mobile-account-logout" @click="openSignOut(); menuOpen = false">
           <span class="mobile-account-link-icon">⇥</span>
           Sign out
         </button>
