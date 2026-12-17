@@ -597,6 +597,36 @@ async function addUpdate() {
           {{ n[1] }}
         </button>
       </nav>
+      <div class="mobile-account-tools" aria-label="Account menu">
+        <div class="mobile-account-identity">
+          <ProfileAvatar :picture="store.avatar" :initials="accountInitials" />
+          <span>
+            <strong>{{ store.user.full_name }}</strong>
+            <small>{{ roleLabel(role) }}</small>
+          </span>
+        </div>
+        <button type="button" class="mobile-account-link" @click="go('profile'); menuOpen = false">
+          <span class="mobile-account-link-icon">◎</span>
+          My profile
+        </button>
+        <button type="button" class="mobile-account-link" @click="startGuide">
+          <span class="mobile-account-link-icon">▤</span>
+          Quick guide
+        </button>
+        <button
+          type="button"
+          class="mobile-account-link"
+          :disabled="store.loading"
+          @click="store.run('load').then(() => incident && store.images(incident)).catch(() => {}); menuOpen = false"
+        >
+          <span class="mobile-account-link-icon">↻</span>
+          {{ store.loading ? "Refreshing…" : "Refresh data" }}
+        </button>
+        <button type="button" class="mobile-account-link mobile-account-logout" @click="openSignOut; menuOpen = false">
+          <span class="mobile-account-link-icon">⇥</span>
+          Sign out
+        </button>
+      </div>
       <div class="sidebar-footer">
         <div class="sidebar-footer-art" aria-hidden="true">
           <svg viewBox="0 0 180 82" fill="none">
