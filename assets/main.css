@@ -2138,3 +2138,61 @@ body {
 button, .button, label, strong, b, th {
   font-weight: 700;
 }
+
+
+/* TOP-RIGHT PROFILE ACTION */
+.workspace > .top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+.top-breadcrumb {
+  min-width: 0;
+  overflow: hidden;
+  color: #52665a;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.top-profile {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 6px 14px 6px 7px;
+  border: 1px solid rgba(48,91,61,.16);
+  border-radius: 12px;
+  color: #173c2b;
+  background: rgba(255,255,255,.78);
+  box-shadow: 0 4px 14px rgba(18,49,32,.06), inset 0 1px 0 rgba(255,255,255,.9);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.top-profile:hover {
+  transform: translateY(-1px);
+  border-color: rgba(54,118,83,.34);
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(18,49,32,.1);
+}
+.top-profile[aria-current="page"] {
+  border-color: rgba(54,118,83,.4);
+  background: #eaf2e7;
+}
+.top-profile .account-avatar {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  border-radius: 9px;
+  font-size: 11px;
+}
+@media (max-width: 520px) {
+  .workspace > .top { gap: 8px; }
+  .top-profile { min-height: 38px; gap: 7px; padding: 4px 9px 4px 5px; }
+  .top-profile .account-avatar { width: 27px; height: 27px; min-width: 27px; }
+  .top-profile span:last-child { font-size: 12px; }
+}
