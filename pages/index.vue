@@ -292,7 +292,12 @@ function login(id) {
 function open(i, source = page.value) {
   menuOpen.value = false;
   window.scrollTo(0, 0);
-  detailSource.value = source;
+  // A coordinator opening an UNDER_REVIEW report from any list
+  // (including Dashboard > Recent activity) should see the review workflow.
+  detailSource.value =
+    role.value === "COORDINATOR" && i.status === "UNDER_REVIEW"
+      ? "review"
+      : source;
   reviewReason.value = "";
   reasonChoice.value = "";
   assignee.value = "";
