@@ -2626,3 +2626,24 @@ button, .button, label, strong, b, th {
   .signout-overlay, .signout-dialog { animation: none; }
   .signout-actions button { transition: none; }
 }
+
+
+/* Keep ONLY the account dock floating while the workspace scrolls.
+   The breadcrumb/header remains in normal document flow. */
+.top-account-bar {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(22px, env(safe-area-inset-right));
+  z-index: 1200;
+  margin: 0;
+  isolation: isolate;
+  background: rgba(237,241,235,.78);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  backdrop-filter: blur(18px) saturate(1.25);
+}
+@media (max-width: 900px) {
+  .top-account-bar {
+    top: max(10px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+  }
+}
