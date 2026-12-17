@@ -595,9 +595,6 @@ async function addUpdate() {
             <small>{{ roleLabel(role) }}</small>
           </div>
         </div>
-        <button type="button" class="account-profile" @click="go('profile')">
-          My profile
-        </button>
         <button type="button" class="account-refresh" @click="startGuide">
           Quick guide
         </button>
@@ -624,13 +621,22 @@ async function addUpdate() {
       :aria-busy="workspaceLoading"
     >
       <div class="top">
-        <span
-          >ForestShield /
+        <span class="top-breadcrumb">
+          ForestShield /
           {{
             nav.find(([key]) => key === page)?.[1] ||
             (page === "profile" ? "My profile" : "Incident details")
-          }}</span
+          }}
+        </span>
+        <button
+          type="button"
+          class="top-profile"
+          :aria-current="page === 'profile' ? 'page' : undefined"
+          @click="go('profile')"
         >
+          <ProfileAvatar :picture="store.avatar" :initials="accountInitials" />
+          <span>My profile</span>
+        </button>
       </div>
       <WorkspaceSkeleton v-if="workspaceLoading" />
       <p v-if="store.problem" role="alert">{{ store.problem }}</p>
