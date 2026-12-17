@@ -585,35 +585,6 @@ async function addUpdate() {
           {{ n[1] }}
         </button>
       </nav>
-      <div class="account">
-        <div class="account-identity">
-          <ProfileAvatar :picture="store.avatar" :initials="accountInitials" />
-          <div class="account-name">
-            <strong :title="store.user.full_name">{{
-              store.user.full_name
-            }}</strong>
-            <small>{{ roleLabel(role) }}</small>
-          </div>
-        </div>
-        <button type="button" class="account-refresh" @click="startGuide">
-          Quick guide
-        </button>
-        <div class="account-actions">
-          <button
-            type="button"
-            class="account-refresh"
-            :disabled="store.loading"
-            @click="
-              store
-                .run('load')
-                .then(() => incident && store.images(incident))
-                .catch(() => {})
-            "
-          >
-            Refresh</button
-          ><button type="button" @click="store.logout()">Sign out</button>
-        </div>
-      </div>
     </aside>
         <main
       class="workspace"
@@ -628,15 +599,36 @@ async function addUpdate() {
             (page === "profile" ? "My profile" : "Incident details")
           }}
         </span>
-        <button
-          type="button"
-          class="top-profile"
-          :aria-current="page === 'profile' ? 'page' : undefined"
-          @click="go('profile')"
-        >
-          <ProfileAvatar :picture="store.avatar" :initials="accountInitials" />
-          <span>My profile</span>
-        </button>
+        <div class="top-account-bar" aria-label="Account controls">
+          <div class="top-account-identity">
+            <ProfileAvatar :picture="store.avatar" :initials="accountInitials" />
+            <span class="top-account-name">
+              <strong :title="store.user.full_name">{{ store.user.full_name }}</strong>
+              <small>{{ roleLabel(role) }}</small>
+            </span>
+          </div>
+          <div class="top-account-actions">
+            <button
+              type="button"
+              class="top-action top-profile"
+              :aria-current="page === 'profile' ? 'page' : undefined"
+              @click="go('profile')"
+            >My profile</button>
+            <button type="button" class="top-action" @click="startGuide">Quick guide</button>
+            <button
+              type="button"
+              class="top-action"
+              :disabled="store.loading"
+              @click="
+                store
+                  .run('load')
+                  .then(() => incident && store.images(incident))
+                  .catch(() => {})
+              "
+            >{{ store.loading ? "Refreshing…" : "Refresh" }}</button>
+            <button type="button" class="top-action top-signout" @click="store.logout()">Sign out</button>
+          </div>
+        </div>
       </div>
       <WorkspaceSkeleton v-if="workspaceLoading" />
       <p v-if="store.problem" role="alert">{{ store.problem }}</p>
