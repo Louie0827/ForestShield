@@ -140,6 +140,13 @@ watch(
   { flush: "sync" },
 );
 const menuOpen = ref(false);
+const signOutOpen = ref(false);
+function openSignOut() { signOutOpen.value = true; }
+function cancelSignOut() { signOutOpen.value = false; }
+function confirmSignOut() {
+  signOutOpen.value = false;
+  store.logout();
+}
 const accountInitials = computed(() =>
   (store.user?.full_name || "ForestShield")
     .trim()
@@ -645,7 +652,7 @@ async function addUpdate() {
           >
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/></svg>
           </button>
-          <button type="button" class="top-dock-action top-dock-signout" aria-label="Sign out" title="Sign out" @click="store.logout()">
+          <button type="button" class="top-dock-action top-dock-signout" aria-label="Sign out" title="Sign out" @click="openSignOut">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>
           </button>
         </div>
@@ -1219,5 +1226,32 @@ async function addUpdate() {
         <IncidentList :items="rows" @open="open" />
       </section>
     </main>
+    <Teleport to="body">
+      <div
+        v-if="signOutOpen"
+        class="signout-overlay"
+        role="presentation"
+        @click.self="cancelSignOut"
+        @keydown.esc="cancelSignOut"
+      >
+        <section
+          class="signout-dialog"
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="signout-title"
+          aria-describedby="signout-description"
+        >
+          <div class="signout-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>
+          </div>
+          <h2 id="signout-title">Are you sure you want to sign out?</h2>
+          <p id="signout-description">You will need to sign in again to access your ForestShield workspace.</p>
+          <div class="signout-actions">
+            <button type="button" class="signout-cancel" @click="cancelSignOut">Cancel</button>
+            <button type="button" class="signout-confirm" @click="confirmSignOut">Yes, sign out</button>
+          </div>
+        </section>
+      </div>
+    </Teleport>
   </div>
 </template>
