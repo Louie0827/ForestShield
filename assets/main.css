@@ -2442,3 +2442,77 @@ button, .button, label, strong, b, th {
     min-width: 28px;
   }
 }
+
+
+/* Sidebar closing feature: subtle forest stewardship panel at the bottom */
+@media (min-width: 901px) {
+  .shell > .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .shell > .sidebar nav {
+    flex: 0 0 auto;
+  }
+  .sidebar-footer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: auto;
+    padding: 15px 13px 13px;
+    overflow: hidden;
+    border: 1px solid rgba(190,220,194,.16);
+    border-radius: 15px;
+    background: linear-gradient(145deg,rgba(41,83,64,.72),rgba(17,48,38,.92));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 8px 22px rgba(0,0,0,.10);
+  }
+  .sidebar-footer-art {
+    height: 54px;
+    margin: -2px -2px 0;
+    opacity: .72;
+  }
+  .sidebar-footer-art svg {
+    width: 100%;
+    height: 100%;
+  }
+  .sidebar-footer-art path {
+    stroke: #a9cba9;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .sidebar-footer-kicker {
+    color: #b8d3b4;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .13em;
+  }
+  .sidebar-footer p {
+    margin: 0;
+    color: #f0f5eb;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.5;
+  }
+  .sidebar-footer-rule {
+    width: 100%;
+    height: 1px;
+    margin-top: 2px;
+    background: rgba(205,226,203,.17);
+  }
+  .sidebar-footer small {
+    color: #a9c2ad;
+    font-size: 10px;
+    letter-spacing: .02em;
+  }
+  .sidebar-footer small span {
+    padding-inline: 3px;
+    color: #c3d8ae;
+  }
+}
+@media (max-width: 900px) {
+  .sidebar-footer {
+    display: none;
+  }
+}
