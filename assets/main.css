@@ -2318,3 +2318,127 @@ button, .button, label, strong, b, th {
     padding-inline: 9px;
   }
 }
+
+
+/* Compact neumorphic account dock — shared by every authenticated role */
+.workspace > .top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.top-account-bar {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 54px;
+  padding: 6px 9px;
+  border: 1px solid rgba(255,255,255,.92);
+  border-radius: 999px;
+  background: linear-gradient(145deg,#f5f7f3,#e5e9e3);
+  box-shadow:
+    7px 7px 18px rgba(40,55,43,.10),
+    -6px -6px 16px rgba(255,255,255,.92),
+    inset 1px 1px 2px rgba(255,255,255,.9),
+    inset -1px -1px 2px rgba(65,82,68,.07);
+}
+.top-dock-action {
+  display: inline-flex;
+  flex: 0 0 40px;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #405348;
+  background: transparent;
+  box-shadow: none;
+  transition: color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.top-dock-action svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.top-dock-action:hover:not(:disabled) {
+  color: #173d2c;
+  background: rgba(255,255,255,.78);
+  box-shadow: 2px 2px 6px rgba(44,61,48,.10), -2px -2px 6px rgba(255,255,255,.95);
+  transform: translateY(-1px);
+}
+.top-dock-action:active:not(:disabled) {
+  transform: scale(.94);
+  box-shadow: inset 2px 2px 5px rgba(44,61,48,.12), inset -2px -2px 5px rgba(255,255,255,.8);
+}
+.top-dock-action:disabled {
+  opacity: .45;
+  cursor: wait;
+}
+.top-dock-profile {
+  overflow: hidden;
+  border: 2px solid rgba(255,255,255,.88);
+  background: rgba(255,255,255,.56);
+  box-shadow: 2px 2px 6px rgba(44,61,48,.08), -2px -2px 6px rgba(255,255,255,.9);
+}
+.top-dock-profile .account-avatar {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 50%;
+  font-size: 11px;
+}
+.top-dock-profile[aria-current="page"] {
+  background: #dce9dc;
+  box-shadow: inset 2px 2px 5px rgba(44,75,49,.12), inset -2px -2px 5px rgba(255,255,255,.85);
+}
+.top-dock-divider {
+  width: 1px;
+  height: 23px;
+  margin: 0 3px;
+  background: rgba(78,98,81,.17);
+}
+.top-dock-signout:hover:not(:disabled) {
+  color: #a04438;
+  background: rgba(255,239,234,.9);
+}
+@media (max-width: 1050px) {
+  .workspace > .top {
+    align-items: center;
+    flex-wrap: nowrap;
+  }
+}
+@media (max-width: 520px) {
+  .workspace > .top {
+    gap: 8px;
+  }
+  .top-account-bar {
+    min-height: 46px;
+    gap: 2px;
+    padding: 4px 6px;
+  }
+  .top-dock-action {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+    min-height: 34px;
+  }
+  .top-dock-action svg {
+    width: 17px;
+    height: 17px;
+  }
+  .top-dock-profile .account-avatar {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+  }
+}
