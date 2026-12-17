@@ -2196,3 +2196,125 @@ button, .button, label, strong, b, th {
   .top-profile .account-avatar { width: 27px; height: 27px; min-width: 27px; }
   .top-profile span:last-child { font-size: 12px; }
 }
+
+
+/* Shared horizontal account toolbar for every signed-in role */
+.workspace > .top {
+  align-items: center;
+}
+.top-account-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  min-width: 0;
+  max-width: 100%;
+}
+.top-account-identity {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding-right: 13px;
+  border-right: 1px solid #dce4d9;
+}
+.top-account-identity .account-avatar {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+.top-account-name {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+  line-height: 1.15;
+}
+.top-account-name strong {
+  max-width: 150px;
+  overflow: hidden;
+  color: #193c2e;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.top-account-name small {
+  color: #718074;
+  font-size: 11px;
+}
+.top-account-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+}
+.top-account-actions .top-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 7px 11px;
+  border: 1px solid #d7e1d5;
+  border-radius: 9px;
+  background: #fffefa;
+  color: #294c3a;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  box-shadow: 0 2px 7px rgba(26,57,39,.04);
+  transition: background .16s ease, border-color .16s ease, transform .16s ease;
+}
+.top-account-actions .top-action:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: #9bb99f;
+  background: #edf4e9;
+}
+.top-account-actions .top-action:disabled {
+  cursor: wait;
+  opacity: .6;
+}
+.top-account-actions .top-profile {
+  min-height: 36px;
+  padding: 7px 12px;
+  border-color: #cbdcc9;
+  background: #eaf2e7;
+  color: #1c4935;
+}
+.top-account-actions .top-signout {
+  border-color: #ead8d1;
+  color: #8a4437;
+}
+.top-account-actions .top-signout:hover:not(:disabled) {
+  border-color: #dfb8ad;
+  background: #fff1ed;
+}
+@media (max-width: 1050px) {
+  .workspace > .top {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .top-account-bar {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+@media (max-width: 620px) {
+  .top-account-bar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .top-account-identity {
+    border-right: 0;
+    padding-right: 0;
+  }
+  .top-account-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .top-account-actions .top-action {
+    flex: 1 1 auto;
+    padding-inline: 9px;
+  }
+}
