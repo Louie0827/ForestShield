@@ -3070,3 +3070,39 @@ button, .button, label, strong, b, th {
     padding-inline: 12px !important;
   }
 }
+
+
+/* REMOVE THE SECOND MOBILE HEADER LAYER.
+   The fixed .sidebar-header is the only visible app bar in the closed state.
+   The sidebar itself only reserves layout space and must not paint another bar. */
+@media (max-width: 900px) {
+  .shell > .sidebar:not(.sidebar-open) {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    min-height: 60px !important;
+    height: 60px !important;
+    padding: 60px 0 0 !important;
+    margin: 0 !important;
+  }
+
+  .shell > .sidebar:not(.sidebar-open) .sidebar-header {
+    border-radius: 0 0 14px 14px !important;
+    box-shadow: 0 5px 18px rgba(9, 35, 25, .14) !important;
+  }
+
+  /* When expanded, the navigation is one clean panel attached beneath the app bar. */
+  .shell > .sidebar.sidebar-open {
+    background: #073b2b !important;
+    border: 0 !important;
+    border-radius: 0 0 18px 18px !important;
+    box-shadow: 0 8px 24px rgba(9, 35, 25, .12) !important;
+    padding: 60px 16px 16px !important;
+  }
+
+  .shell > .sidebar.sidebar-open .sidebar-header {
+    border-radius: 0 0 14px 14px !important;
+  }
+}
