@@ -2921,3 +2921,82 @@ button, .button, label, strong, b, th {
     grid-column: auto;
   }
 }
+
+
+/* MOBILE MENU — one continuous panel, one page scroll.
+   Do not constrain the sidebar or its navigation into nested scroll areas. */
+@media (max-width: 900px) {
+  .shell > .sidebar,
+  .shell > .sidebar.sidebar-open {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    overscroll-behavior: auto !important;
+    box-sizing: border-box !important;
+    border-radius: 0 0 18px 18px;
+  }
+  .sidebar.sidebar-open {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    padding: 12px 16px 16px !important;
+  }
+  .sidebar.sidebar-open nav {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+    width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    overscroll-behavior: auto !important;
+    padding: 2px 0 0 !important;
+    scrollbar-width: none !important;
+  }
+  .sidebar.sidebar-open nav::-webkit-scrollbar {
+    display: none !important;
+  }
+  .sidebar.sidebar-open nav button {
+    min-width: 0 !important;
+    width: 100% !important;
+    min-height: 42px !important;
+    white-space: normal !important;
+  }
+  .mobile-account-tools {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin-top: 2px !important;
+  }
+  .sidebar.sidebar-open .mobile-account-identity,
+  .sidebar.sidebar-open .mobile-account-link {
+    flex-shrink: 0 !important;
+  }
+  /* The closed state is just a compact brand/menu strip. */
+  .sidebar:not(.sidebar-open) {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    padding: 10px 16px !important;
+  }
+  .sidebar:not(.sidebar-open) > :is(.sidebar-role, nav, .mobile-account-tools, .sidebar-footer, .account) {
+    display: none !important;
+  }
+  .sidebar-header {
+    min-height: 46px !important;
+    padding: 0 !important;
+  }
+}
+@media (max-width: 390px) {
+  .sidebar.sidebar-open nav {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .mobile-account-tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
