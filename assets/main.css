@@ -1954,3 +1954,42 @@ footer{border-color:var(--fs-line)}
   .landing .hero > section:first-child .intro { color: rgba(247,250,242,.92); }
   .landing .hero > section:first-child .callout { color: #f0f5e8; background: rgba(7,35,24,.5); }
 }
+
+
+/* LANDING HERO — remove the inset-card look and balance the left composition */
+@media (min-width: 901px) {
+  .landing .hero {
+    padding-left: 0;
+    padding-right: clamp(28px,6vw,96px);
+    grid-template-columns: minmax(0,1.08fr) minmax(420px,.92fr);
+    gap: clamp(28px,5vw,88px);
+  }
+  .landing .hero > section:first-child {
+    width: 100%;
+    border-radius: 0 24px 24px 0;
+    padding-left: clamp(34px,8vw,124px);
+    padding-right: clamp(22px,3vw,48px);
+    background-position: center right;
+  }
+}
+@media (min-width: 901px) and (min-height: 761px) {
+  .landing .hero > section:first-child {
+    justify-content: center;
+    padding-top: clamp(24px,4vh,52px);
+    padding-bottom: clamp(24px,4vh,52px);
+  }
+  .landing .hero > section:first-child .eyebrow {
+    margin-bottom: 12px;
+  }
+  .landing .hero > section:first-child h1 {
+    margin-top: 8px;
+    margin-bottom: 18px;
+  }
+  .landing .hero > section:first-child .intro {
+    max-width: 440px;
+  }
+}
+@media (max-width: 900px) {
+  .landing .hero { padding-inline: 0; }
+  .landing .hero > section:first-child { border-radius: 0 0 20px 20px; }
+}
