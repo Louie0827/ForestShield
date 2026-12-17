@@ -2764,3 +2764,160 @@ button, .button, label, strong, b, th {
     font-size: 12px !important;
   }
 }
+
+
+/* Mobile navigation: keep account actions inside the menu, not in a floating dock. */
+.mobile-account-tools {
+  display: none;
+}
+@media (max-width: 900px) {
+  /* The horizontal floating dock is intentionally desktop-only. */
+  body .top-account-bar {
+    display: none !important;
+  }
+  .shell > .sidebar {
+    width: 100%;
+    border-radius: 0 0 20px 20px;
+    padding: 12px 16px 14px;
+    gap: 10px;
+  }
+  .sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 48px;
+    padding: 2px 0 10px !important;
+  }
+  .sidebar-header .menu-toggle {
+    display: inline-flex;
+    min-height: 38px;
+    padding: 8px 15px;
+    border: 1px solid rgba(220,240,222,.25);
+    border-radius: 999px;
+    color: #f4f8f1;
+    background: rgba(230,244,230,.12);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .sidebar:not(.sidebar-open) > :is(.sidebar-role, nav, .mobile-account-tools, .account) {
+    display: none !important;
+  }
+  .sidebar.sidebar-open {
+    max-height: min(82dvh, 680px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .sidebar.sidebar-open nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    padding-top: 2px;
+  }
+  .sidebar.sidebar-open nav button {
+    min-width: 0;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid rgba(210,232,213,.13);
+    border-radius: 11px;
+    background: rgba(239,248,238,.07);
+    color: #e8f1e7;
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  .sidebar.sidebar-open nav button.active {
+    border-color: rgba(183,222,164,.48);
+    background: rgba(190,222,177,.17);
+    box-shadow: inset 3px 0 #b8dca6;
+  }
+  .mobile-account-tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    margin-top: 3px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(210,232,213,.2);
+  }
+  .mobile-account-identity {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 3px 2px 8px;
+  }
+  .mobile-account-identity .account-avatar {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+  }
+  .mobile-account-identity > span {
+    display: grid;
+    min-width: 0;
+    gap: 3px;
+  }
+  .mobile-account-identity strong {
+    overflow: hidden;
+    color: #f2f7ef;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mobile-account-identity small {
+    color: #b9cfbd;
+    font-size: 11px;
+  }
+  .mobile-account-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    min-height: 40px;
+    padding: 9px 11px;
+    border: 1px solid rgba(210,232,213,.16);
+    border-radius: 10px;
+    background: rgba(239,248,238,.08);
+    color: #eaf3e8;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .mobile-account-link:active {
+    background: rgba(210,235,205,.2);
+  }
+  .mobile-account-link:disabled {
+    opacity: .55;
+  }
+  .mobile-account-link-icon {
+    display: inline-grid;
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    place-items: center;
+    border-radius: 7px;
+    background: rgba(220,241,218,.12);
+    color: #c9e0c2;
+    font-size: 17px;
+    line-height: 1;
+  }
+  .mobile-account-logout {
+    border-color: rgba(226,164,147,.25);
+    color: #ffd9cf;
+  }
+  .sidebar-footer {
+    display: none !important;
+  }
+}
+@media (max-width: 390px) {
+  .sidebar.sidebar-open nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mobile-account-tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mobile-account-identity {
+    grid-column: auto;
+  }
+}
