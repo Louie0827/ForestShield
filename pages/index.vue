@@ -622,40 +622,42 @@ async function addUpdate() {
             (page === "profile" ? "My profile" : "Incident details")
           }}
         </span>
-        <div class="top-account-bar" aria-label="Account controls">
-          <button
-            type="button"
-            class="top-dock-action top-dock-profile"
-            :aria-label="`My profile: ${store.user.full_name}`"
-            :title="`My profile — ${store.user.full_name} (${roleLabel(role)})`"
-            :aria-current="page === 'profile' ? 'page' : undefined"
-            @click="go('profile')"
-          >
-            <ProfileAvatar :picture="store.avatar" :initials="accountInitials" />
-          </button>
-          <span class="top-dock-divider" aria-hidden="true"></span>
-          <button type="button" class="top-dock-action" aria-label="Quick guide" title="Quick guide" @click="startGuide">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h7"/></svg>
-          </button>
-          <button
-            type="button"
-            class="top-dock-action"
-            aria-label="Refresh data"
-            :title="store.loading ? 'Refreshing…' : 'Refresh data'"
-            :disabled="store.loading"
-            @click="
-              store
-                .run('load')
-                .then(() => incident && store.images(incident))
-                .catch(() => {})
-            "
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/></svg>
-          </button>
-          <button type="button" class="top-dock-action top-dock-signout" aria-label="Sign out" title="Sign out" @click="openSignOut">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>
-          </button>
-        </div>
+        <Teleport to="body">
+          <div class="top-account-bar" aria-label="Account controls">
+            <button
+              type="button"
+              class="top-dock-action top-dock-profile"
+              :aria-label="`My profile: ${store.user.full_name}`"
+              :title="`My profile — ${store.user.full_name} (${roleLabel(role)})`"
+              :aria-current="page === 'profile' ? 'page' : undefined"
+              @click="go('profile')"
+            >
+              <ProfileAvatar :picture="store.avatar" :initials="accountInitials" />
+            </button>
+            <span class="top-dock-divider" aria-hidden="true"></span>
+            <button type="button" class="top-dock-action" aria-label="Quick guide" title="Quick guide" @click="startGuide">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h7"/></svg>
+            </button>
+            <button
+              type="button"
+              class="top-dock-action"
+              aria-label="Refresh data"
+              :title="store.loading ? 'Refreshing…' : 'Refresh data'"
+              :disabled="store.loading"
+              @click="
+                store
+                  .run('load')
+                  .then(() => incident && store.images(incident))
+                  .catch(() => {})
+              "
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/></svg>
+            </button>
+            <button type="button" class="top-dock-action top-dock-signout" aria-label="Sign out" title="Sign out" @click="openSignOut">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>
+            </button>
+          </div>
+        </Teleport>
       </div>
       <WorkspaceSkeleton v-if="workspaceLoading" />
       <p v-if="store.problem" role="alert">{{ store.problem }}</p>
