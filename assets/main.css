@@ -2108,3 +2108,33 @@ footer{border-color:var(--fs-line)}
     width: 100%;
   }
 }
+
+
+/* FORESTSHIELD TYPOGRAPHY SYSTEM — one typeface across every page */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --fs-font: "Manrope", "Segoe UI", sans-serif;
+  font-family: var(--fs-font) !important;
+}
+html, body,
+body :where(*),
+button, input, select, textarea {
+  font-family: var(--fs-font) !important;
+}
+h1, h2, h3, h4, h5, h6,
+.brand, .brand small,
+label, button, input, select, textarea,
+small, strong, b, p, a, li, th, td {
+  font-family: var(--fs-font) !important;
+}
+h1, h2, h3, h4, h5, h6, .brand {
+  letter-spacing: -0.035em;
+}
+body {
+  font-weight: 400;
+  font-optical-sizing: auto;
+}
+button, .button, label, strong, b, th {
+  font-weight: 700;
+}
