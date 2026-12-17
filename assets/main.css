@@ -1820,3 +1820,137 @@ footer{border-color:var(--fs-line)}
 @media(hover:none){button:hover:not(:disabled),.incidentrow:hover,.stats .panel:hover,.task-card:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(prefers-reduced-transparency:reduce){.panel,.hero .login,.publichead,.terms-page,.activity-card{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}}
+
+
+/* LANDING PAGE FIX — readable forest hero + viewport-fit sign-in */
+.landing .hero > section:first-child h1 {
+  color: #f5f8ee;
+  text-shadow: 0 3px 24px rgba(0,0,0,.28);
+  max-width: 11ch;
+}
+.landing .hero > section:first-child .intro {
+  color: rgba(247,250,242,.92);
+  text-shadow: 0 2px 12px rgba(0,0,0,.28);
+}
+.landing .hero > section:first-child .eyebrow {
+  color: #d8e7ad;
+}
+.landing .hero > section:first-child .callout {
+  color: #f0f5e8;
+  background: rgba(7,35,24,.48);
+  border: 1px solid rgba(218,194,112,.55);
+  border-left: 3px solid #d9bd70;
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+@media (min-width: 901px) {
+  html, body { min-height: 100%; }
+  body { overflow: hidden; }
+  .landing {
+    height: 100svh;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .landing .publichead {
+    flex: 0 0 72px;
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    padding: 8px clamp(24px,5vw,76px);
+  }
+  .landing .hero {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    grid-template-columns: minmax(0,1.08fr) minmax(420px,.92fr);
+    gap: clamp(28px,5vw,88px);
+    align-items: center;
+    padding: clamp(14px,2.2vh,24px) clamp(28px,6vw,96px);
+    overflow: hidden;
+  }
+  .landing .hero > section:first-child {
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(18px,3vh,36px) clamp(18px,3vw,44px);
+    border-radius: 0 22px 22px 0;
+    background-position: center;
+  }
+  .landing .hero > section:first-child h1 {
+    font-size: clamp(42px,5.1vw,72px);
+    line-height: .99;
+    margin: 16px 0 22px;
+    max-width: 10ch;
+  }
+  .landing .hero > section:first-child .intro {
+    max-width: 470px;
+    font-size: clamp(16px,1.35vw,19px);
+    line-height: 1.65;
+    margin: 0 0 18px;
+  }
+  .landing .hero > section:first-child .callout {
+    max-width: 460px;
+    margin: 0;
+    padding: 12px 15px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .landing .hero .login {
+    width: 100%;
+    max-width: 540px;
+    max-height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin: 0 auto;
+    padding: clamp(20px,2.3vh,28px) clamp(22px,2.5vw,36px);
+    gap: 8px;
+    border-radius: 26px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(68,112,77,.28) transparent;
+  }
+  .landing .login h2 {
+    font-size: clamp(32px,3.4vw,48px);
+    line-height: 1.08;
+    margin: 4px 0 12px;
+  }
+  .landing .login > p { margin: 3px 0 8px; }
+  .landing .login label { margin: 4px 0; }
+  .landing .login input { min-height: 46px; }
+  .landing .login .entry-password { margin: 0; }
+  .landing .login .entry-submit { min-height: 46px; }
+  .landing .login .auth-options { margin-top: 4px; }
+  .landing footer {
+    flex: 0 0 36px;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    padding: 4px clamp(24px,5vw,76px);
+    font-size: 11px;
+  }
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  .landing .publichead { flex-basis: 60px; min-height: 60px; }
+  .landing .hero { padding-block: 8px; }
+  .landing .hero > section:first-child h1 { font-size: clamp(36px,4.2vw,56px); margin: 10px 0 14px; }
+  .landing .hero > section:first-child .intro { font-size: 15px; line-height: 1.45; }
+  .landing .hero .login { padding-block: 14px; gap: 5px; }
+  .landing .login h2 { font-size: 30px; margin: 2px 0 7px; }
+  .landing .login input { min-height: 40px; padding-block: 8px; }
+  .landing .login .entry-submit { min-height: 40px; padding-block: 8px; }
+  .landing footer { flex-basis: 30px; min-height: 30px; }
+}
+@media (max-width: 900px) {
+  body { overflow-x: hidden; }
+  .landing { min-height: 100svh; height: auto; overflow: visible; }
+  .landing .hero > section:first-child h1 { color: #f5f8ee; }
+  .landing .hero > section:first-child .intro { color: rgba(247,250,242,.92); }
+  .landing .hero > section:first-child .callout { color: #f0f5e8; background: rgba(7,35,24,.5); }
+}
